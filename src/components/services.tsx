@@ -6,25 +6,25 @@ import { Icon } from "./ui/icon";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
 
 const serviceDetails: Record<string, string[]> = {
-  consultorio: [
-    "Escuta detalhada do histórico e das queixas",
-    "Exame clínico e avaliação do estado geral",
-    "Orientações claras sobre os próximos passos",
+  dor: [
+    "Dores musculoesqueléticas, articulares e na coluna",
+    "Análise funcional e revisão detalhada de exames",
+    "Conduta médica individualizada para alívio da dor",
   ],
-  telemedicina: [
-    "Consultas online flexíveis e acessíveis",
-    "Revisão de exames e orientações à distância",
-    "Suporte humanizado por vídeo",
+  performance: [
+    "Otimização de energia, recuperação e condicionamento",
+    "Acompanhamento para praticantes e atletas",
+    "Prevenção de sobrecargas e queda de rendimento",
   ],
-  "avaliacao-medica": [
-    "Revisão de histórico e exames prévios",
-    "Investigação diagnóstica individualizada",
-    "Encaminhamento especializado quando necessário",
+  recuperacao: [
+    "Planejamento seguro de retorno ao movimento",
+    "Prevenção de recidivas e novas lesões",
+    "Integração com fisioterapia e treino quando indicado",
   ],
   acompanhamento: [
-    "Plano terapêutico adaptado à sua rotina",
-    "Monitoramento de evolução clínica",
-    "Canal de suporte para orientações",
+    "Consultas presenciais em Alagoinhas e telemedicina",
+    "Ajustes periódicos conforme resposta e rotina",
+    "Suporte contínuo para saúde e longevidade ativa",
   ],
 };
 
@@ -50,18 +50,18 @@ export function Services() {
       <div className="container-page relative z-10">
         <Reveal>
           <div className="mb-3 flex items-center justify-center gap-3">
-            <span className="eyebrow">02</span>
-            <span className="h-px w-8 bg-[#38BDF8]/60" aria-hidden="true" />
-            <span className="eyebrow">Atuações</span>
+            <span className="h-px w-7 bg-[#38BDF8]" aria-hidden="true" />
+            <span className="eyebrow">Dor e Performance</span>
+            <span className="h-px w-7 bg-[#38BDF8]" aria-hidden="true" />
           </div>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="section-title">
-              Atuações e{"\n"}serviços oferecidos
+              Atuações em{"\n"}Dor e Performance
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[0.9375rem]">
-              A Clínica Médica requer atualização constante e os pacientes
-              precisam de atendimento personalizado. Nosso empenho é aliar
-              ciência e cuidado centrado na pessoa.
+              Abordagem médica individualizada para investigar as causas da dor,
+              restaurar sua funcionalidade e otimizar o desempenho físico com
+              ciência e segurança.
             </p>
           </div>
         </Reveal>
@@ -76,9 +76,6 @@ export function Services() {
                   <div className="flex items-start justify-between">
                     <span className="grid size-12 place-items-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] ring-1 ring-[#38BDF8]/30 transition-colors group-hover:bg-[#38BDF8] group-hover:text-[#061B49]">
                       <Icon name={service.icon} className="size-5" strokeWidth={1.85} />
-                    </span>
-                    <span className="text-xs font-bold text-[#7DD3FC]/70">
-                      {service.index}
                     </span>
                   </div>
 

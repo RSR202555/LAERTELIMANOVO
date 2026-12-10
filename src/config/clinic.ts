@@ -23,7 +23,9 @@ export type IconKey =
   | "shield-check"
   | "ear"
   | "heart-handshake"
-  | "user-round";
+  | "user-round"
+  | "activity"
+  | "zap";
 
 export interface NavItem {
   readonly id: string;
@@ -69,22 +71,46 @@ export interface FaqItem {
 export const clinic = {
   doctorName: "Dr. Laerte Lima",
   shortName: "Dr. Laerte Lima",
-  specialty: "Clínica Médica",
+  specialty: "Dor e Performance",
   city: "Alagoinhas",
   state: "Bahia",
   stateCode: "BA",
   /** Somente dígitos, com DDI + DDD. Ex.: "5571999999999". */
-  whatsappNumber: "",
+  whatsappNumber: "557582965606",
+  whatsappChannels: {
+    presencial: {
+      number: "557582965606",
+      label: "Atendimento Presencial",
+      detail: "Consultas em Alagoinhas — BA",
+      message:
+        "Olá! Gostaria de agendar uma consulta presencial com o Dr. Laerte Lima.",
+    },
+    online: {
+      number: "5575999816556",
+      label: "Consultoria Online",
+      detail: "Atendimento por videoconferência",
+      message:
+        "Olá! Gostaria de saber mais sobre a consultoria online com o Dr. Laerte Lima.",
+    },
+  },
   whatsappMessage:
     "Olá! Gostaria de obter informações sobre as consultas do Dr. Laerte Lima.",
-  crm: "",
+  crm: "BA-54072",
   address: {
-    street: "",
-    district: "",
+    clinicName: "Clínica Imédia — Centro Médico e Diagnóstico",
+    street: "Praça Ruy Barbosa, 234",
+    district: "Centro",
     city: "Alagoinhas",
-    state: "BA",
-    zip: "",
+    state: "Bahia",
+    stateCode: "BA",
+    zip: "48000-101",
+    mapsUrl: "https://maps.app.goo.gl/3ARvxWEiq7mVwPiw7?g_st=iwb",
+    mapsEmbedUrl:
+      "https://maps.google.com/maps?q=Cl%C3%ADnica+Im%C3%A9dia+-+Pra%C3%A7a+Ruy+Barbosa,+234+-+Centro,+Alagoinhas+-+BA,+48000-101&output=embed&hl=pt-BR&z=17",
   },
+  clinicPhoto: "/images/local-clinica.webp",
+  instagramUrl: "https://www.instagram.com/drlaertelima_?jplx=OHI3bTNpczZ0ZXcy",
+  instagramHandle: "@drlaertelima_",
   consultationTypes: ["Consulta médica", "Avaliação médica"] as const,
   professionalBiography: "",
   logo: "",
@@ -104,36 +130,36 @@ export const navItems: readonly NavItem[] = [
 
 export const services: readonly ServiceItem[] = [
   {
-    id: "consultorio",
+    id: "dor",
     index: "01",
-    title: "Consultório",
+    title: "Avaliação e Manejo da Dor",
     description:
-      "Ambiente confortável para um atendimento individualizado. No consultório temos tempo para lhe ouvir com toda atenção.",
-    icon: "user-round",
+      "Investigação clínica criteriosa para identificar a origem de dores agudas ou crônicas e definir condutas assertivas.",
+    icon: "activity",
   },
   {
-    id: "telemedicina",
+    id: "performance",
     index: "02",
-    title: "Telemedicina",
+    title: "Performance Física",
     description:
-      "A telemedicina é uma evolução nos cuidados. Atendimento de qualidade a qualquer distância por videoconferência.",
-    icon: "video",
+      "Estratégias médicas voltadas à melhora da capacidade física, disposição, composição corporal e rendimento.",
+    icon: "zap",
   },
   {
-    id: "avaliacao-medica",
+    id: "recuperacao",
     index: "03",
-    title: "Avaliação médica",
+    title: "Recuperação e Prevenção",
     description:
-      "Análise clínica completa para investigar sintomas, revisar exames e definir condutas com rigor científico.",
-    icon: "clipboard-check",
+      "Cuidado direcionado para acelerar o retorno seguro às atividades diárias e esportivas após lesões ou limitações.",
+    icon: "shield-check",
   },
   {
     id: "acompanhamento",
     index: "04",
-    title: "Acompanhamento",
+    title: "Acompanhamento Contínuo",
     description:
-      "Seguimento contínuo após a consulta para monitorar sua evolução, ajustar condutas e promover qualidade de vida.",
-    icon: "heart-handshake",
+      "Seguimento próximo presencial ou online para monitorar sua evolução, ajustar condutas e sustentar resultados.",
+    icon: "calendar-check",
   },
 ];
 
@@ -169,17 +195,17 @@ export const modalities: readonly ModalityItem[] = [
     id: "presencial",
     title: "Atendimento presencial",
     description:
-      "Consultas no consultório, em Alagoinhas, na Bahia, com a proximidade do atendimento frente a frente.",
-    detail: "O endereço completo é informado no momento do agendamento.",
+      "Consultas em consultório em Alagoinhas, na Bahia, com exame físico completo e avaliação presencial.",
+    detail: "Clínica Imédia — Praça Ruy Barbosa, 234, Centro, Alagoinhas — BA.",
     icon: "map-pin",
     tone: "dark",
   },
   {
     id: "online",
-    title: "Atendimento online",
+    title: "Consultoria online",
     description:
-      "Consultas por videochamada para quem está fora da cidade ou prefere o atendimento à distância.",
-    detail: "A plataforma e as orientações de acesso são combinadas no agendamento.",
+      "Atendimento por videoconferência para quem está em outra cidade ou prefere acompanhar à distância.",
+    detail: "Orientações de acesso enviadas após a confirmação pelo WhatsApp.",
     icon: "video",
     tone: "light",
   },
@@ -188,30 +214,30 @@ export const modalities: readonly ModalityItem[] = [
 export const principles: readonly PrincipleItem[] = [
   {
     index: "01",
-    title: "Atenção individualizada",
+    title: "Escuta e contexto",
     description:
-      "Cada paciente é único. O tempo da consulta é dedicado a compreender o seu caso, sem pressa e sem generalizações.",
+      "Cada caso é avaliado considerando sua rotina, seu histórico de dor e suas metas físicas.",
     icon: "user-round",
   },
   {
     index: "02",
-    title: "Escuta",
+    title: "Avaliação criteriosa",
     description:
-      "Ouvir com atenção é o primeiro passo do cuidado. As suas dúvidas e o seu contexto fazem parte da avaliação.",
+      "Exame clínico detalhado e revisão de exames para buscar a origem do problema, não apenas o sintoma.",
     icon: "ear",
   },
   {
     index: "03",
-    title: "Responsabilidade",
+    title: "Conduta individualizada",
     description:
-      "Condutas e orientações são apresentadas com clareza, dentro do que é seguro e adequado para cada situação.",
+      "Decisões práticas e seguras alinhadas ao que realmente funciona para o seu momento.",
     icon: "shield-check",
   },
   {
     index: "04",
-    title: "Acompanhamento",
+    title: "Continuidade",
     description:
-      "O cuidado não termina na consulta. O acompanhamento organiza os próximos passos e dá continuidade ao tratamento.",
+      "Acompanhamento próximo da evolução para ajustar o plano e sustentar os resultados.",
     icon: "calendar-check",
   },
 ];
@@ -220,33 +246,50 @@ export const faqs: readonly FaqItem[] = [
   {
     question: "Como faço para agendar uma consulta?",
     answer:
-      "O agendamento é feito pelo WhatsApp, canal oficial de contato do consultório. Ao iniciar a conversa, você recebe as orientações sobre disponibilidade, modalidade e próximos passos.",
+      "O agendamento é realizado pelo WhatsApp. Entre em contato para consultar a disponibilidade, conhecer as modalidades de atendimento e receber as orientações necessárias.",
   },
   {
     question: "O atendimento é presencial ou online?",
     answer:
-      "As duas modalidades estão disponíveis: consultas presenciais em Alagoinhas, na Bahia, e consultas online por videochamada.",
+      "São oferecidas consultas presenciais em Alagoinhas, Bahia, e consultas online, conforme a adequação de cada caso.",
   },
   {
-    question: "Onde o Dr. Laerte atende?",
+    question: "Onde o Dr. Laerte Lima atende?",
     answer:
-      "O atendimento presencial acontece em Alagoinhas, Bahia. O endereço completo do consultório é informado no momento do agendamento.",
+      "O atendimento presencial acontece em Alagoinhas, Bahia. O endereço completo é informado durante o processo de agendamento.",
   },
   {
     question: "Como funciona a consulta online?",
     answer:
-      "A consulta online acontece por videochamada. A plataforma e as orientações de acesso são combinadas no momento do agendamento.",
+      "A consulta acontece por videoconferência, em ambiente reservado. As orientações para acesso são fornecidas após a confirmação do agendamento, respeitando as normas da telemedicina.",
   },
   {
-    question: "Como obtenho informações sobre o atendimento?",
+    question: "O que preciso para minha primeira consulta?",
     answer:
-      "Pelo WhatsApp. Você pode tirar dúvidas sobre modalidades, disponibilidade, preparo para a consulta e demais orientações.",
+      "É importante ter em mãos exames recentes, relatórios médicos e informações sobre medicamentos em uso, quando disponíveis. Isso pode contribuir para uma avaliação mais completa.",
+  },
+  {
+    question: "Ainda tenho dúvidas. Como posso entrar em contato?",
+    answer:
+      "Você pode conversar diretamente pelo WhatsApp para receber informações sobre o atendimento e o agendamento.",
   },
 ];
 
-/** Retorna o link do WhatsApp ou null quando o número ainda não foi configurado. */
-export function getWhatsAppUrl(message: string = clinic.whatsappMessage): string | null {
-  const digits = clinic.whatsappNumber.replace(/\D/g, "");
+export type WhatsAppModality = "presencial" | "online";
+
+/** Retorna o link do WhatsApp para a modalidade informada ou null quando indisponível. */
+export function getWhatsAppUrl(
+  modalityOrMessage: WhatsAppModality | string = "presencial",
+  customMessage?: string,
+): string | null {
+  const isModality =
+    modalityOrMessage === "presencial" || modalityOrMessage === "online";
+  const channel = isModality
+    ? clinic.whatsappChannels[modalityOrMessage]
+    : clinic.whatsappChannels.presencial;
+  const message =
+    customMessage ?? (isModality ? channel.message : modalityOrMessage);
+  const digits = channel.number.replace(/\D/g, "");
 
   if (digits.length < 10) {
     return null;

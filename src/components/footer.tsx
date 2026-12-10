@@ -10,7 +10,8 @@ import { Button } from "./ui/button";
 
 export function Footer() {
   const { requestAppointment } = useAppointment();
-  const whatsappUrl = getWhatsAppUrl();
+  const presencialUrl = getWhatsAppUrl("presencial");
+  const onlineUrl = getWhatsAppUrl("online");
   const year = new Date().getFullYear();
 
   return (
@@ -20,12 +21,21 @@ export function Footer() {
           <div className="sm:col-span-3 lg:col-span-1">
             <Logo tone="light" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-              Clínica Médica com atendimento presencial em {clinic.city} e na modalidade online.
+              Atendimento médico em Dor e Performance — presencial em {clinic.city} e consultoria
+              online.
             </p>
-            <p className="mt-3.5 flex items-center gap-2 text-sm text-white/75">
-              <MapPin className="size-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-              {clinic.city} — {clinic.state}
-            </p>
+            <a
+              href={clinic.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3.5 flex items-start gap-2 text-sm text-white/75 transition-colors hover:text-[#38BDF8]"
+            >
+              <MapPin className="mt-0.5 size-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+              <span>
+                {clinic.address.street} — {clinic.address.district}, {clinic.city} —{" "}
+                {clinic.stateCode}
+              </span>
+            </a>
           </div>
 
           <nav aria-label="Navegação do rodapé">
@@ -64,19 +74,39 @@ export function Footer() {
               Contato
             </h2>
 
-            {whatsappUrl ? (
+            <div className="mt-4 flex flex-col gap-2">
+              {presencialUrl && (
+                <a
+                  href={presencialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38BDF8] transition-colors hover:text-[#7DD3FC]"
+                >
+                  WhatsApp Presencial
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
+              {onlineUrl && (
+                <a
+                  href={onlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7DD3FC] transition-colors hover:text-white"
+                >
+                  WhatsApp Consultoria Online
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
               <a
-                href={whatsappUrl}
+                href={clinic.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#38BDF8] transition-colors hover:text-[#7DD3FC]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 transition-colors hover:text-[#38BDF8]"
               >
-                WhatsApp
+                Instagram ({clinic.instagramHandle})
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
-            ) : (
-              <p className="mt-4 text-sm text-white/70">WhatsApp — em breve</p>
-            )}
+            </div>
 
             <Button
               variant="primary"

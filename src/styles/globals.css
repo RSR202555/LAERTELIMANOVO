@@ -158,40 +158,6 @@
     @apply text-[0.9375rem] leading-[1.72] text-white/80 sm:text-base;
   }
 
-  /* Links de navegação — barra inferior verde-água no item ativo */
-  .nav-link {
-    @apply relative py-1 text-[0.875rem] font-medium text-[#374151] transition-colors duration-200 hover:text-brand;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -4px;
-    height: 2.5px;
-    border-radius: 9999px;
-    transform: scaleX(0);
-    transform-origin: center;
-    background-color: var(--color-accent);
-    transition: transform 0.25s var(--ease-out-premium);
-  }
-
-  .nav-link:hover::after,
-  .nav-link[data-active="true"]::after {
-    transform: scaleX(1);
-  }
-
-  .nav-link[data-active="true"] {
-    @apply font-semibold text-brand;
-  }
-
-  .glass-light {
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
   .cta-glow {
     background:
       radial-gradient(60% 80% at 80% 20%, rgb(56 189 248 / 0.16) 0%, transparent 60%),
@@ -268,21 +234,10 @@
   animation: sheet-out 220ms ease-in;
 }
 
-@keyframes pulse-ring {
-  0% { transform: scale(0.92); opacity: 0.65; }
-  70% { transform: scale(1.28); opacity: 0; }
-  100% { transform: scale(1.28); opacity: 0; }
-}
-
-.pulse-ring {
-  animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dialog-overlay,
   .dialog-content,
-  .dialog-sheet,
-  .pulse-ring {
+  .dialog-sheet {
     animation: none !important;
   }
 }

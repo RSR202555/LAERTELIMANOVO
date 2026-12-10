@@ -13,66 +13,22 @@ interface RevealProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Componente de revelação premium com Framer Motion.
- * Respeita prefers-reduced-motion e suporta variantes dramáticas.
+ * Wrapper de seção/bloco sem ocultar conteúdo em opacity: 0 durante o scroll,
+ * garantindo leitura imediata e responsiva em toda a página.
  */
 export function Reveal({
   children,
-  variant = "default",
-  delay = 0,
-  stagger = false,
-  staggerDelay = MOTION_TOKENS.duration.stagger,
   className,
+  variant: _variant,
+  delay: _delay,
+  stagger: _stagger,
+  staggerDelay: _staggerDelay,
   ...props
 }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  const baseVariants = {
-    default: motionVariants.reveal,
-    soft: motionVariants.revealSoft,
-    dramatic: motionVariants.revealDramatic,
-    slideLeft: motionVariants.slideLeft,
-    slideRight: motionVariants.slideRight,
-    scaleUp: motionVariants.scaleUp,
-    blur: motionVariants.blur,
-  }[variant];
-
-  const neutralState = { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)" };
-  const initial = shouldReduceMotion ? neutralState : baseVariants.initial;
-  const animate = shouldReduceMotion ? neutralState : baseVariants.animate;
-  const transition = shouldReduceMotion
-    ? { duration: 0 }
-    : { ...baseVariants.transition, delay };
-
   return (
-    <motion.div
-      className={className}
-      initial={initial}
-      whileInView={animate}
-      viewport={MOTION_TOKENS.viewport.reveal}
-      transition={transition}
-      {...(props as any)}
-    >
-      {stagger ? (
-        <motion.div
-          variants={motionVariants.staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={MOTION_TOKENS.viewport.stagger}
-        >
-          {React.Children.map(children, (child, _index) =>
-            React.isValidElement(child)
-              ? React.cloneElement(child as React.ReactElement<any>, {
-                  custom: _index,
-                  variants: motionVariants.staggerItem,
-                })
-              : child
-          )}
-        </motion.div>
-      ) : (
-        children
-      )}
-    </motion.div>
+    <div className={className} {...props}>
+      {children}
+    </div>
   );
 }
 

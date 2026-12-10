@@ -36,8 +36,8 @@ export function Faq() {
             </div>
             <h2 className="section-title mt-3">Dúvidas antes da consulta</h2>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[0.9375rem]">
-              Reunimos as informações mais comuns sobre o atendimento. Se a sua dúvida não estiver
-              aqui, fale diretamente pelo WhatsApp.
+              Reunimos algumas informações para ajudar você a entender como funciona o atendimento.
+              Se ainda tiver dúvidas, entre em contato.
             </p>
           </Reveal>
 

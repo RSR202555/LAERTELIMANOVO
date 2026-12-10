@@ -1,5 +1,6 @@
 import { clinic } from "../config/clinic";
 import { useAppointment } from "./appointment-provider";
+import { InstagramGlyph } from "./instagram-glyph";
 import { Reveal } from "./reveal";
 import { Button } from "./ui/button";
 
@@ -31,7 +32,9 @@ export function About() {
           <Reveal>
             <div className="flex items-center gap-3">
               <span className="h-px w-7 bg-[#38BDF8]" aria-hidden="true" />
-              <p className="eyebrow">Médico Clínico Geral</p>
+              <p className="eyebrow">
+                Dor e Performance{clinic.crm ? ` · CRM ${clinic.crm}` : ""}
+              </p>
             </div>
             <h2 className="section-title mt-3 text-[clamp(2rem,4vw,3rem)]">
               {clinic.doctorName}
@@ -45,20 +48,17 @@ export function About() {
               ) : (
                 <>
                   <p>
-                    O cuidado começa pela escuta. Cada consulta é conduzida com
-                    atenção ao histórico, às queixas e ao contexto de vida de cada
-                    paciente — para que as orientações façam sentido no dia a dia.
+                    Cada consulta parte da escuta atenta do seu histórico, das limitações
+                    causadas pela dor e dos objetivos que você busca recuperar ou evoluir.
                   </p>
                   <p>
-                    Minha missão como médico não é tratar doenças, mas sim cuidar de
-                    pessoas nesse caminho de recuperação da saúde. Cada pessoa tem
-                    uma realidade diferente, com características próprias e objetivos
-                    únicos, desta forma, individualizar o tratamento é fundamental!
+                    O trabalho une avaliação clínica criteriosa e condutas práticas voltadas ao
+                    alívio da dor, à recuperação funcional e ao ganho de capacidade física.
                   </p>
                   <p>
-                    As consultas acontecem presencialmente em {clinic.city} e também na
-                    modalidade online, para quem está fora da cidade ou prefere o
-                    acompanhamento à distância com total segurança.
+                    Os atendimentos são realizados presencialmente em {clinic.city}, na{" "}
+                    {clinic.address.clinicName}, e por consultoria online com acompanhamento
+                    próximo.
                   </p>
                 </>
               )}
@@ -66,7 +66,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.18}>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
                 variant="primary"
                 size="md"
@@ -75,6 +75,18 @@ export function About() {
                 className="bg-[#38BDF8] px-7 font-bold text-[#061B49] shadow-[0_10px_28px_-8px_rgba(56,189,248,0.55)] hover:bg-[#7DD3FC] focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
               >
                 Sobre o agendamento
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                pill
+                href={clinic.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-[#38BDF8]/35 bg-white/[0.08] px-6 font-semibold text-white backdrop-blur-md hover:border-[#38BDF8] hover:bg-white/15 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
+              >
+                <InstagramGlyph className="size-4 text-[#38BDF8]" />
+                {clinic.instagramHandle}
               </Button>
             </div>
           </Reveal>
@@ -85,7 +97,7 @@ export function About() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#041438] shadow-[0_24px_50px_-14px_rgba(2,10,32,0.65)] ring-1 ring-[#38BDF8]/20">
               <img
                 src={clinic.aboutPhoto}
-                alt={`${clinic.doctorName} — Clínica Médica`}
+                alt={`${clinic.doctorName} — Dor e Performance`}
                 width={880}
                 height={1100}
                 loading="lazy"

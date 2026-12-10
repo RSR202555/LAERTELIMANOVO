@@ -1,4 +1,5 @@
 import {
+  Activity,
   CalendarCheck,
   ClipboardCheck,
   Ear,
@@ -9,6 +10,7 @@ import {
   Stethoscope,
   UserRound,
   Video,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { IconKey } from "../../config/clinic";
@@ -26,6 +28,8 @@ const ICONS: Record<IconKey, LucideIcon> = {
   ear: Ear,
   "heart-handshake": HeartHandshake,
   "user-round": UserRound,
+  activity: Activity,
+  zap: Zap,
 };
 
 interface IconProps extends React.SVGAttributes<SVGSVGElement> {

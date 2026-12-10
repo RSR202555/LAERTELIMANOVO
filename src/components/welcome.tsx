@@ -39,10 +39,16 @@ export function Welcome() {
                 com fonte de informação e divulgação da saúde e do bem-estar.
               </p>
               <p>
-                A Clínica Médica é uma área em constante atualização e desenvolvimento.
-                Acreditamos muito no poder da educação em saúde e no conhecimento de fácil
-                acesso como uma maneira de mudar essa realidade, afinal de contas, é desta
-                forma que o paciente se torna protagonista no seu próprio tratamento!
+                Cada pessoa tem uma história, necessidades e objetivos próprios. Por isso,
+                considero fundamental compreender o contexto de cada paciente, realizar uma
+                avaliação cuidadosa e conduzir o cuidado de maneira individualizada.
+              </p>
+              <p>
+                Minha proposta é oferecer um atendimento pautado na escuta, na responsabilidade e
+                na busca por decisões que façam sentido para a realidade de cada pessoa.
+              </p>
+              <p className="font-medium text-[#BAE6FD]">
+                Cuidar não é apenas olhar para uma queixa, mas compreender a pessoa por trás dela
               </p>
             </div>
           </Reveal>

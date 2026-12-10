@@ -25,27 +25,16 @@ export function Commitment() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Reveal>
               <div className="mb-3 flex items-center gap-3">
-                <span className="eyebrow">04</span>
-                <span className="h-px w-8 bg-[#38BDF8]/60" aria-hidden="true" />
+                <span className="h-px w-7 bg-[#38BDF8]" aria-hidden="true" />
                 <span className="eyebrow">Compromisso</span>
               </div>
               <h2 className="section-title text-[clamp(2rem,3.8vw,2.75rem)]">
-                Cuidar começa{"\n"}por <span className="text-[#38BDF8]">ouvir.</span>
+                Do alívio da dor{"\n"}à retomada do <span className="text-[#38BDF8]">movimento.</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-[0.9375rem]">
-                Mais do que uma consulta, um espaço de escuta, clareza e
-                responsabilidade — para que cada paciente entenda o seu cuidado e
-                se sinta acompanhado.
+                Clareza diagnóstica, conduta prática e acompanhamento próximo para
+                que você entenda cada etapa e recupere autonomia com segurança.
               </p>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <div className="relative mt-6 overflow-hidden rounded-xl border border-[#38BDF8]/25 border-l-[3px] border-l-[#38BDF8] bg-[#061D4F]/78 p-5 text-white shadow-[0_18px_40px_-12px_rgba(2,10,32,0.65)] backdrop-blur-xl">
-                <p className="relative text-sm leading-relaxed text-white/90">
-                  O compromisso é com um atendimento próximo, sem pressa e com
-                  orientações que façam sentido para a vida real de cada pessoa.
-                </p>
-              </div>
             </Reveal>
           </div>
 
@@ -57,9 +46,6 @@ export function Commitment() {
                   <div className="flex items-start justify-between">
                     <span className="grid size-11 place-items-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] ring-1 ring-[#38BDF8]/30 transition-colors group-hover:bg-[#38BDF8] group-hover:text-[#061B49]">
                       <Icon name={principle.icon} className="size-5" strokeWidth={1.85} />
-                    </span>
-                    <span className="text-xs font-bold text-[#7DD3FC]/70">
-                      {principle.index}
                     </span>
                   </div>
 

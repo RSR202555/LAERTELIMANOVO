@@ -1,13 +1,12 @@
-import { MessageCircle } from "lucide-react";
-import { clinic, isWhatsAppConfigured } from "../config/clinic";
-import { useAppointment } from "./appointment-provider";
+import { clinic, getWhatsAppUrl } from "../config/clinic";
+import { InstagramGlyph } from "./instagram-glyph";
 import { Reveal } from "./reveal";
 import { Button } from "./ui/button";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
 
 export function FinalCta() {
-  const { requestAppointment } = useAppointment();
-  const configured = isWhatsAppConfigured();
+  const presencialUrl = getWhatsAppUrl("presencial") ?? "#";
+  const onlineUrl = getWhatsAppUrl("online") ?? "#";
 
   return (
     <section
@@ -47,23 +46,47 @@ export function FinalCta() {
               disponíveis.
             </p>
 
-            <div className="mt-8 flex flex-col items-center gap-3">
-              <Button
-                variant="primary"
-                size="lg"
-                pill
-                onClick={requestAppointment}
-                className="bg-[#38BDF8] px-8 font-bold text-[#061B49] shadow-[0_12px_30px_-8px_rgba(56,189,248,0.6)] hover:bg-[#7DD3FC] focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
-              >
-                {configured ? (
+            <div className="mt-8 flex flex-col items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  pill
+                  href={presencialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#38BDF8] px-7 font-bold text-[#061B49] shadow-[0_12px_30px_-8px_rgba(56,189,248,0.6)] hover:bg-[#7DD3FC] focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
+                >
                   <WhatsAppGlyph className="size-5" />
-                ) : (
-                  <MessageCircle className="size-5" aria-hidden="true" />
-                )}
-                {configured ? "Agendar pelo WhatsApp" : "Fale Conosco"}
-              </Button>
+                  WhatsApp Presencial
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  pill
+                  href={onlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-[#38BDF8]/40 bg-white/[0.08] px-7 font-semibold text-white backdrop-blur-md hover:border-[#38BDF8] hover:bg-white/15 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
+                >
+                  <WhatsAppGlyph className="size-5 text-[#38BDF8]" />
+                  Consultoria Online
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  pill
+                  href={clinic.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-white/25 bg-white/[0.06] px-7 font-semibold text-white backdrop-blur-md hover:border-[#38BDF8] hover:bg-white/15 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
+                >
+                  <InstagramGlyph className="size-5 text-[#38BDF8]" />
+                  Instagram
+                </Button>
+              </div>
               <p className="text-xs text-white/75">
-                Atendimento presencial em {clinic.city} ({clinic.stateCode}) e consultas online.
+                Atendimento presencial em {clinic.city} ({clinic.stateCode}) e consultoria online.
               </p>
             </div>
           </div>

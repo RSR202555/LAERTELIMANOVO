@@ -1,13 +1,11 @@
-import { ArrowRight, Clock } from "lucide-react";
-import { clinic, modalities, processSteps } from "../config/clinic";
+import { clinic, getWhatsAppUrl, modalities } from "../config/clinic";
 import { cn } from "../lib/utils";
-import { useAppointment } from "./appointment-provider";
 import { Reveal } from "./reveal";
 import { Button } from "./ui/button";
 import { Icon } from "./ui/icon";
+import { WhatsAppGlyph } from "./whatsapp-glyph";
 
 export function Attendance() {
-  const { requestAppointment } = useAppointment();
 
   return (
     <section id="atendimentos" className="section-space relative overflow-hidden bg-[#041438] text-white">
@@ -37,8 +35,8 @@ export function Attendance() {
               Como Funciona o{"\n"}Nosso Atendimento
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[0.9375rem]">
-              Um processo transparente e humanizado para organizar o seu cuidado
-              desde o primeiro contato.
+              Escolha entre consulta presencial em Alagoinhas ou consultoria
+              online, com agendamento direto pelo WhatsApp.
             </p>
           </div>
         </Reveal>
@@ -111,69 +109,36 @@ export function Attendance() {
                       <span>{modality.detail}</span>
                     </div>
 
-                    <p className="mt-4 text-xs font-medium uppercase tracking-wider text-[#7DD3FC]/85">
-                      {isDark
-                        ? `${clinic.city} — ${clinic.stateCode}`
-                        : "Por videochamada"}
-                    </p>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      <p className="text-xs font-medium uppercase tracking-wider text-[#7DD3FC]/85">
+                        {isDark
+                          ? `${clinic.city} — ${clinic.stateCode}`
+                          : "Por videochamada"}
+                      </p>
+
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        pill
+                        href={getWhatsAppUrl(isDark ? "presencial" : "online") ?? "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          isDark
+                            ? "bg-[#38BDF8] font-bold text-[#061B49] shadow-[0_8px_20px_-6px_rgba(56,189,248,0.5)] hover:bg-[#7DD3FC]"
+                            : "border border-[#38BDF8]/40 bg-[#38BDF8]/15 font-semibold text-white hover:bg-[#38BDF8] hover:text-[#061B49]",
+                        )}
+                      >
+                        <WhatsAppGlyph className="size-4" />
+                        {isDark ? "WhatsApp Presencial" : "Consultoria Online"}
+                      </Button>
+                    </div>
                   </div>
                 </article>
               </Reveal>
             );
           })}
         </div>
-
-        {/* Passo a passo */}
-        <Reveal delay={0.1}>
-          <div className="mt-10 rounded-2xl border border-[#38BDF8]/20 bg-[#061D4F]/75 p-7 backdrop-blur-xl shadow-[0_20px_50px_-14px_rgba(2,10,32,0.7)]">
-            <p className="eyebrow">Passo a passo</p>
-            <h3 className="mt-1 font-hero-display text-xl font-bold text-white">
-              Etapas para agendamento
-            </h3>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {processSteps.slice(0, 3).map((step, i) => (
-                <div
-                  key={step.step}
-                  className="flex items-start gap-3 rounded-xl border border-white/12 bg-white/[0.05] p-4"
-                >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#38BDF8]/20 text-xs font-bold text-[#38BDF8] ring-1 ring-[#38BDF8]/35">
-                    {i + 1}°
-                  </span>
-                  <div>
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-[#7DD3FC]/75">
-                      Passo
-                    </p>
-                    <p className="mt-0.5 text-sm font-medium text-white">
-                      {i === 0
-                        ? "Inicie a conversa pelo WhatsApp"
-                        : i === 1
-                          ? "Escolha entre presencial ou online"
-                          : "Combine data, horário e orientações"}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-5 sm:flex-row sm:items-center">
-              <p className="flex items-center gap-2 text-sm text-white/75">
-                <Clock className="size-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-                Horários, disponibilidade e orientações são confirmados no contato.
-              </p>
-              <Button
-                variant="primary"
-                size="md"
-                pill
-                onClick={requestAppointment}
-                className="shrink-0 bg-[#38BDF8] px-7 font-bold text-[#061B49] shadow-[0_10px_24px_-6px_rgba(56,189,248,0.5)] hover:bg-[#7DD3FC] focus-visible:ring-[#38BDF8] focus-visible:ring-offset-[#061B49]"
-              >
-                Sobre o agendamento
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
